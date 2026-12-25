@@ -24,3 +24,5 @@ input,select{font:inherit;min-height:44px;padding:8px;border:1px solid var(--lin
 #mapbox{overflow:auto;max-height:60dvh;border:1px solid var(--line)}#mc{display:block;cursor:crosshair}
 .dirs{display:flex;flex-wrap:wrap;gap:6px}.dirs button{min-width:48px;padding:6px 10px}
 .foot{display:flex;flex-wrap:wrap;gap:10px;position:sticky;bottom:0;background:#fff;padding:12px 0;border-top:1px solid var(--line)}
+.plans{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}.plans button{flex-direction:column;width:220px;padding:6px;font-size:.88rem}.plans img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#eee}
+#lprev{display:block;width:100%;max-height:50dvh;object-fit:contain;margin-top:8px}#lprev:not([src]){display:none}.chk{display:flex;align-items:center;gap:8px;min-height:44px}.chk input{min-height:0;width:20px;height:20px}

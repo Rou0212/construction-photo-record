@@ -8,7 +8,7 @@
  <form id="login"><h2>輸入上傳碼</h2><p class="hint">第一次使用時輸入，這台裝置之後會記住。沒有上傳碼請向管理者索取。</p>
  <div class="f"><label for="who">你的姓名</label><input id="who" autocomplete="name" required maxlength="20"></div>
  <div class="f"><label for="code">上傳碼</label><input id="code" required autocapitalize="none" autocomplete="off" spellcheck="false" size="24"></div><button class="pri" id="go">開始使用</button></form>
- <div id="work" hidden><p class="hint">點格子就能上傳照片，或修改紅框、指北和日期。點編號可以改類別和圖上位置。</p><div class="bar"><button class="pri" id="add">新增編號</button><button id="out">清除這台裝置的上傳碼</button></div><div class="scroll"><table><thead><tr><th>編號</th><th>施工前</th><th>施工中（一）</th><th>施工中（二）</th><th>施工後</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+ <div id="work" hidden><p class="hint">點格子就能上傳照片，或修改紅框、指北和日期。點編號可以改類別和圖上位置。點位置圖可以換新圖。</p><div class="bar"><button class="pri" id="add">新增編號</button><button id="addplan">新增位置圖</button><button id="out">清除這台裝置的上傳碼</button></div><h2>缺失位置圖</h2><div class="plans" id="plans"></div><h2>照片</h2><div class="scroll"><table><thead><tr><th>編號</th><th>施工前</th><th>施工中（一）</th><th>施工中（二）</th><th>施工後</th></tr></thead><tbody id="rows"></tbody></table></div></div>
 </main></div>
 
 <dialog id="pd"><div class="dlg"><h2 id="pt"></h2>
@@ -22,7 +22,13 @@
 <dialog id="id"><div class="dlg"><h2 id="it"></h2>
 <div class="f"><label for="iid">編號</label><input id="iid" size="6" maxlength="4" placeholder="C2" autocapitalize="characters"></div>
 <div class="f"><label for="kind">類別</label><select id="kind"><option>梁</option><option>版</option></select></div>
-<div class="f"><span class="l">在平面圖上的位置</span><p class="hint" id="mh"></p><div class="bar"><button type="button" id="zin">放大</button><button type="button" id="zout">縮小</button><button type="button" id="mclr">重新標位置</button></div><div id="mapbox"><canvas id="mc"></canvas></div></div>
+<div class="f"><span class="l">在平面圖上的位置</span><select id="mplan" aria-label="位置圖"></select><label class="chk"><input type="checkbox" id="mb"> 圖上已經畫好這個編號，不用再標</label><p class="hint" id="mh"></p><div class="bar"><button type="button" id="zin">放大</button><button type="button" id="zout">縮小</button><button type="button" id="mclr">重新標位置</button></div><div id="mapbox"><canvas id="mc"></canvas></div></div>
 <div class="msg bad" id="ierr" role="alert" hidden></div>
 <div class="foot"><button class="pri" id="isave">儲存</button><button id="iclose">取消</button><button class="del" id="idel">刪除這個編號</button></div></div></dialog>
+<dialog id="ld"><div class="dlg"><h2 id="lt"></h2>
+<div class="f"><label for="lname">標題</label><input id="lname" maxlength="40" size="30"></div>
+<div class="f"><label for="lfile">圖片（JPG 或 PNG）</label><input type="file" id="lfile" accept="image/*"><img id="lprev" alt="位置圖預覽"></div>
+<div class="f" id="lmode" hidden><label for="lkeep">新圖上的標記</label><select id="lkeep"><option value="baked">新圖已經畫好標記</option><option value="clear">新圖沒有標記，之後重新標</option><option value="keep">跟舊圖同一張、角度大小相同，保留現在的標記</option></select></div>
+<div class="msg bad" id="lerr" role="alert" hidden></div>
+<div class="foot"><button class="pri" id="lsave">儲存</button><button id="lclose">取消</button><button class="del" id="ldel">刪除這張圖</button></div></div></dialog>
 <script src="common.js"></script><script src="app.js"></script></body></html>

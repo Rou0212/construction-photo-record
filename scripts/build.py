@@ -54,13 +54,13 @@ def photo(it):
     o = io.BytesIO(); im.save(o, 'JPEG', quality=88); o.seek(0); return o
 
 
-def plan(items, out):
+def plan(p, items, out):
     """在平面圖加上標記。梁：紅線＋圓點；版：藍色方框。"""
-    im = Image.open(os.path.join(DATA, 'plan.jpg')).convert('RGB'); w, h = im.size
-    d = ImageDraw.Draw(im); u = w/2212
+    im = ImageOps.exif_transpose(Image.open(os.path.join(DATA, 'photos', os.path.basename(p['photo'])))).convert('RGB'); w, h = im.size
+    d = ImageDraw.Draw(im); u = max(w, h)/2212
     for it in items:
         m = it.get('map')
-        if not m: continue
+        if not m or m.get('plan', 'p1') != p['id']: continue
         x, y = m['dot'][0]*w, m['dot'][1]*h
         beam = it['kind'] == '梁'; c = (221, 0, 0) if beam else (0, 80, 200)
         if beam and m.get('line'):
@@ -82,7 +82,7 @@ def put(c, *lines, fill=None, bold=False):
         s = OxmlElement('w:shd'); s.set(qn('w:val'), 'clear'); s.set(qn('w:fill'), fill); c._tc.get_or_add_tcPr().append(s)
 
 
-def make_docx(j, items, planfile, f):
+def make_docx(j, items, plans, f):
     doc = Document(); s = doc.sections[0]
     s.orientation = WD_ORIENT.LANDSCAPE; s.page_width, s.page_height = Mm(297), Mm(210)
     s.left_margin = s.right_margin = s.top_margin = Cm(1); s.bottom_margin = Cm(.7); s.header_distance = s.footer_distance = 0
@@ -93,12 +93,14 @@ def make_docx(j, items, planfile, f):
         for i, t in enumerate([j['project'], sub]):
             p = doc.add_paragraph(); p.alignment = 1; r = p.add_run(t); r.bold = i == 0; r.font.size = Pt(14 if i == 0 else 12)
             if new and i == 0: p.paragraph_format.page_break_before = True
-    title(j.get('planTitle', '缺失位置圖'))
-    w, h = Image.open(planfile).size
-    doc.add_picture(planfile, width=Cm(min(27, 17.2*w/h))); doc.paragraphs[-1].alignment = 1
+    for n, (name, planfile) in enumerate(plans):
+        title(name, new=n > 0)
+        if not planfile: doc.add_paragraph('（位置圖無法讀取）').alignment = 1; continue
+        w, h = Image.open(planfile).size
+        doc.add_picture(planfile, width=Cm(min(27, 17.2*w/h))); doc.paragraphs[-1].alignment = 1
     widths = [1.9, 6.6, 6.6, 6.6, 6.6]
     for k in range(0, len(items), 3):
-        title('施工前／中／後照片紀錄表', new=True)
+        title('施工前／中／後照片紀錄表', new=k > 0 or bool(plans))
         t = doc.add_table(rows=1, cols=5, style='Table Grid'); t.autofit = False; t.alignment = 1
         m = OxmlElement('w:tblCellMar')
         for side in ('left', 'right'):
@@ -129,12 +131,21 @@ def main(out):
     items = sorted(j['items'], key=key)
     shutil.copytree(os.path.join(ROOT, 'web'), out, dirs_exist_ok=True)
     shutil.copytree(DATA, os.path.join(out, 'data'), dirs_exist_ok=True)
-    pl = os.path.join(out, 'plan-marked.jpg'); plan(items, pl)
-    docx = os.path.join(out, 'record.docx'); make_docx(j, items, pl, docx)
+    plans = []
+    for n, p in enumerate(j.get('plans', []), 1):
+        name = p.get('title') or '缺失位置圖'; pl = os.path.join(out, f'plan-marked-{n}.jpg')
+        try: plan(p, items, pl)
+        except Exception as e:
+            pl = None; WARN.append(f'{name}：圖片無法讀取，請重新上傳'); print(name, repr(e), file=sys.stderr)
+        plans.append((name, pl))
+    docx = os.path.join(out, 'record.docx'); make_docx(j, items, plans, docx)
     subprocess.run(['soffice', '--headless', '--convert-to', 'pdf', '--outdir', out, docx], check=True, timeout=600)
     subprocess.run(['pdftoppm', '-r', '110', '-jpeg', os.path.join(out, 'record.pdf'), os.path.join(out, 'page')], check=True)
     pages = sorted(os.path.basename(p) for p in glob.glob(os.path.join(out, 'page-*.jpg')))
     now = int(time.time())
+    for f in ('index.html', 'setup.html'):  # 避免瀏覽器混用新舊版程式
+        f = os.path.join(out, f); s = open(f, encoding='utf-8').read()
+        open(f, 'w', encoding='utf-8').write(re.sub(r'"((?:app|common)\.js|style\.css)"', rf'"\1?v={now}"', s))
     json.dump({'project': j['project'], 'repo': os.environ.get('GITHUB_REPOSITORY', 'local/test'), 'branch': os.environ.get('GITHUB_REF_NAME', 'main'),
                'commitTime': int(os.environ.get('COMMIT_TIME') or now), 'builtAt': now, 'pages': pages, 'warnings': WARN},
               open(os.path.join(out, 'status.json'), 'w', encoding='utf-8'), ensure_ascii=False)

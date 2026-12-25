@@ -15,6 +15,5 @@
 
 ## 檔案
 - `data/items.json`：編號、紅框、指北、日期與圖上位置
-- `data/photos/`：照片
-- `data/plan.jpg`：平面圖
+- `data/photos/`：照片與位置圖（`plan_` 開頭）
 - `scripts/build.py`：產生文件的程式
