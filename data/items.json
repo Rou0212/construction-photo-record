@@ -2,11 +2,6 @@
  "project": "高雄市文化中心建築物耐震補強工程（前棟）",
  "plans": [
   {
-   "id": "p1",
-   "title": "缺失位置圖（一層平面圖）",
-   "photo": "plan_p1.jpg"
-  },
-  {
    "id": "p1798205415303",
    "title": "缺失位置圖",
    "photo": "plan_1798205415303.jpg"
@@ -33,8 +28,7 @@
      "photo": "A1_after.jpg",
      "baked": true
     }
-   },
-   "mapBaked": "p1"
+   }
   },
   {
    "id": "A2",
@@ -56,8 +50,7 @@
      "photo": "A2_after.jpg",
      "baked": true
     }
-   },
-   "mapBaked": "p1"
+   }
   },
   {
    "id": "B1",
@@ -250,8 +243,7 @@
      "photo": "D1_mid2.jpg",
      "baked": true
     }
-   },
-   "mapBaked": "p1"
+   }
   },
   {
    "id": "D2",
@@ -269,8 +261,7 @@
      "photo": "D2_mid2.jpg",
      "baked": true
     }
-   },
-   "mapBaked": "p1"
+   }
   }
  ]
 }
