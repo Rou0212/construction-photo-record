@@ -1,0 +1,37 @@
+name: 產生施工照片紀錄表
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: 安裝工具與字型
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libreoffice-writer poppler-utils fonts-noto-cjk fonts-dejavu-core fonts-liberation
+          python3 -m venv /tmp/v
+          /tmp/v/bin/pip install python-docx==1.1.2 pillow==11.0.0
+      - name: 產生 Word、PDF 與網頁
+        run: |
+          export COMMIT_TIME="$(git log -1 --format=%ct)"
+          /tmp/v/bin/python scripts/build.py _site
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v5

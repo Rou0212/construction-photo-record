@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>設定上傳碼</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head><body><div class="wrap" style="max-width:720px"><h1>設定上傳碼（管理者用）</h1><p class="sub" id="repo"></p>
+<ol><li>到 GitHub 建立 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">fine-grained token</a>。</li><li>Repository access 選 <b>Only select repositories</b>，只勾 <b id="rn"></b>。</li><li>Permissions 只加 <b>Contents</b>，設成 <b>Read and write</b>。</li><li>到期日設在工程結束之後，然後把產生的金鑰貼在下面。</li></ol>
+<form id="f"><div class="f"><label for="tok">GitHub 金鑰</label><input id="tok" type="password" autocomplete="off" required size="40" placeholder="github_pat_…"></div><button class="pri" id="b">產生上傳碼</button></form>
+<div id="m" class="msg" role="status" hidden></div>
+<p class="hint">金鑰會先在你的瀏覽器加密，才存進儲存庫；上傳碼只會顯示這一次。要停用上傳，請到 GitHub 刪除該金鑰。</p></div>
+<script src="common.js"></script><script>
+let S;const say=(t,bad)=>{const m=$('#m');m.hidden=false;m.textContent=t;m.classList.toggle('bad',!!bad)};
+getStatus().then(s=>{S=s;$('#repo').textContent=s.repo;$('#rn').textContent=s.repo.split('/')[1]}).catch(e=>say(e.message,true));
+const newCode=()=>{const A='abcdefghjkmnpqrstuvwxyz23456789';let s='';while(s.length<16){const v=crypto.getRandomValues(new Uint8Array(1))[0];if(v<248)s+=A[v%31]}return s.match(/.{4}/g).join('-')};
+$('#f').onsubmit=async e=>{e.preventDefault();$('#b').disabled=true;try{const t=$('#tok').value.trim();if(!t.startsWith('github_pat_'))throw new Error('請用 fine-grained token（github_pat_ 開頭）。舊式金鑰的權限太大，不適合共用。');
+ say('設定中…');const code=newCode(),k=await seal(t,code);await new GH(S.repo,S.branch,t).commit(async()=>[{path:'data/key.json',mode:'100644',type:'blob',content:JSON.stringify(k)}],'更新上傳碼');$('#tok').value='';
+ say(`上傳碼：${code}\n請先記下來，再私下傳給對方。約幾分鐘後生效。`)}catch(x){say(x.message,true)}$('#b').disabled=false};
+</script></body></html>

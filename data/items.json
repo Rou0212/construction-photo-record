@@ -1,0 +1,265 @@
+{
+ "project": "高雄市文化中心建築物耐震補強工程（前棟）",
+ "planTitle": "缺失位置圖（一層平面圖）",
+ "items": [
+  {
+   "id": "A1",
+   "kind": "梁",
+   "stages": {
+    "before": {
+     "photo": "A1_before.jpg",
+     "baked": true
+    },
+    "mid1": {
+     "photo": "A1_mid1.jpg",
+     "baked": true
+    },
+    "mid2": {
+     "photo": "A1_mid2.jpg",
+     "baked": true
+    },
+    "after": {
+     "photo": "A1_after.jpg",
+     "baked": true
+    }
+   },
+   "mapBaked": true
+  },
+  {
+   "id": "A2",
+   "kind": "版",
+   "stages": {
+    "before": {
+     "photo": "A2_before.jpg",
+     "baked": true
+    },
+    "mid1": {
+     "photo": "A2_mid1.jpg",
+     "baked": true
+    },
+    "mid2": {
+     "photo": "A2_mid2.jpg",
+     "baked": true
+    },
+    "after": {
+     "photo": "A2_after.jpg",
+     "baked": true
+    }
+   },
+   "mapBaked": true
+  },
+  {
+   "id": "B1",
+   "kind": "梁",
+   "stages": {
+    "before": {
+     "photo": "B1_before.jpg",
+     "baked": true
+    },
+    "mid1": {
+     "photo": "B1_mid1.jpg",
+     "baked": true
+    },
+    "mid2": {
+     "photo": "B1_mid2.jpg",
+     "baked": true
+    },
+    "after": {
+     "photo": "B1_after.jpg",
+     "baked": true
+    }
+   }
+  },
+  {
+   "id": "B2",
+   "kind": "梁",
+   "stages": {
+    "before": {
+     "photo": "B2_before.jpg",
+     "baked": true
+    },
+    "mid1": {
+     "photo": "B2_mid1.jpg",
+     "baked": true
+    },
+    "mid2": {
+     "photo": "B2_mid2.jpg",
+     "baked": true
+    },
+    "after": {
+     "photo": "B2_after.jpg",
+     "baked": true
+    }
+   }
+  },
+  {
+   "id": "B3",
+   "kind": "梁",
+   "stages": {
+    "before": {
+     "photo": "B3_before.jpg",
+     "baked": true
+    },
+    "mid1": {
+     "photo": "B3_mid1.jpg",
+     "baked": true
+    },
+    "mid2": {
+     "photo": "B3_mid2.jpg",
+     "baked": true
+    },
+    "after": {
+     "photo": "B3_after.jpg",
+     "baked": true
+    }
+   }
+  },
+  {
+   "id": "B4",
+   "kind": "梁",
+   "stages": {
+    "before": {
+     "photo": "B4_before.jpg",
+     "baked": true
+    },
+    "mid1": {
+     "photo": "B4_mid1.jpg",
+     "baked": true
+    },
+    "mid2": {
+     "photo": "B4_mid2.jpg",
+     "baked": true
+    },
+    "after": {
+     "photo": "B4_after.jpg",
+     "baked": true
+    }
+   }
+  },
+  {
+   "id": "B5",
+   "kind": "版",
+   "stages": {
+    "before": {
+     "photo": "B5_before.jpg",
+     "baked": true
+    },
+    "mid1": {
+     "photo": "B5_mid1.jpg",
+     "baked": true
+    },
+    "mid2": {
+     "photo": "B5_mid2.jpg",
+     "baked": true
+    },
+    "after": {
+     "photo": "B5_after.jpg",
+     "baked": true
+    }
+   }
+  },
+  {
+   "id": "B6",
+   "kind": "版",
+   "stages": {
+    "before": {
+     "photo": "B6_before.jpg",
+     "baked": true
+    },
+    "mid1": {
+     "photo": "B6_mid1.jpg",
+     "baked": true
+    },
+    "mid2": {
+     "photo": "B6_mid2.jpg",
+     "baked": true
+    },
+    "after": {
+     "photo": "B6_after.jpg",
+     "baked": true
+    }
+   }
+  },
+  {
+   "id": "B7",
+   "kind": "版",
+   "stages": {
+    "before": {
+     "photo": "B7_before.jpg",
+     "baked": true
+    },
+    "mid1": {
+     "photo": "B7_mid1.jpg",
+     "baked": true
+    },
+    "mid2": {
+     "photo": "B7_mid2.jpg",
+     "baked": true
+    },
+    "after": {
+     "photo": "B7_after.jpg",
+     "baked": true
+    }
+   }
+  },
+  {
+   "id": "C1",
+   "kind": "梁",
+   "stages": {
+    "before": {
+     "photo": "C1_before.jpg",
+     "box": [
+      0.43,
+      0.55,
+      0.53,
+      0.65
+     ]
+    },
+    "mid1": {
+     "photo": "C1_mid1.jpg"
+    },
+    "mid2": {
+     "photo": "C1_mid2.jpg"
+    }
+   }
+  },
+  {
+   "id": "D1",
+   "kind": "梁",
+   "stages": {
+    "before": {
+     "photo": "D1_before.jpg",
+     "baked": true
+    },
+    "mid1": {
+     "photo": "D1_mid1.jpg",
+     "baked": true
+    },
+    "mid2": {
+     "photo": "D1_mid2.jpg",
+     "baked": true
+    }
+   },
+   "mapBaked": true
+  },
+  {
+   "id": "D2",
+   "kind": "梁",
+   "stages": {
+    "before": {
+     "photo": "D2_before.jpg",
+     "baked": true
+    },
+    "mid1": {
+     "photo": "D2_mid1.jpg",
+     "baked": true
+    },
+    "mid2": {
+     "photo": "D2_mid2.jpg",
+     "baked": true
+    }
+   },
+   "mapBaked": true
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>施工照片紀錄表</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head><body>
+<div class="wrap"><h1 id="proj">施工照片紀錄表</h1><p class="sub" id="upd">讀取中…</p>
+<div class="bar"><a class="btn pri" id="dpdf" href="record.pdf" download="施工照片紀錄表.pdf">下載 PDF</a><a class="btn" id="ddoc" href="record.docx" download="施工照片紀錄表.docx">下載 Word</a></div>
+<div class="bar" role="tablist"><button role="tab" id="t1" aria-selected="true">檢視紀錄表</button><button role="tab" id="t2" aria-selected="false">補傳照片</button></div>
+<div id="msg" class="msg" role="status" hidden></div>
+<main id="view"></main>
+<main id="edit" hidden>
+ <form id="login"><h2>輸入上傳碼</h2><p class="hint">第一次使用時輸入，這台裝置之後會記住。沒有上傳碼請向管理者索取。</p>
+ <div class="f"><label for="who">你的姓名</label><input id="who" autocomplete="name" required maxlength="20"></div>
+ <div class="f"><label for="code">上傳碼</label><input id="code" required autocapitalize="none" autocomplete="off" spellcheck="false" size="24"></div><button class="pri" id="go">開始使用</button></form>
+ <div id="work" hidden><p class="hint">點格子就能上傳照片，或修改紅框、指北和日期。點編號可以改類別和圖上位置。</p><div class="bar"><button class="pri" id="add">新增編號</button><button id="out">清除這台裝置的上傳碼</button></div><div class="scroll"><table><thead><tr><th>編號</th><th>施工前</th><th>施工中（一）</th><th>施工中（二）</th><th>施工後</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+</main></div>
+
+<dialog id="pd"><div class="dlg"><h2 id="pt"></h2>
+<div class="f"><label for="file">照片</label><input type="file" id="file" accept="image/*"><p class="hint" id="baked" hidden>這張是舊紀錄表的照片，紅框和指北已經印在圖上。要改的話，請重新上傳原始照片。</p></div>
+<div id="ptools" hidden><canvas id="pc"></canvas><p class="hint">在照片上拖拉，框出缺失位置。照片會自動裁成 4:3。</p><button type="button" id="nobox">清除紅框</button>
+<div class="f"><span class="l">北方朝照片的哪一邊？</span><div class="dirs" id="dirs"></div><label class="hint" for="ang">微調角度</label><input type="range" id="ang" min="0" max="359"></div></div>
+<div class="f"><label for="date">施工日期</label><input type="date" id="date"></div>
+<div class="msg bad" id="perr" role="alert" hidden></div>
+<div class="foot"><button class="pri" id="psave">儲存</button><button id="pclose">取消</button><button class="del" id="pdel">移除照片</button></div></div></dialog>
+
+<dialog id="id"><div class="dlg"><h2 id="it"></h2>
+<div class="f"><label for="iid">編號</label><input id="iid" size="6" maxlength="4" placeholder="C2" autocapitalize="characters"></div>
+<div class="f"><label for="kind">類別</label><select id="kind"><option>梁</option><option>版</option></select></div>
+<div class="f"><span class="l">在平面圖上的位置</span><p class="hint" id="mh"></p><div class="bar"><button type="button" id="zin">放大</button><button type="button" id="zout">縮小</button><button type="button" id="mclr">重新標位置</button></div><div id="mapbox"><canvas id="mc"></canvas></div></div>
+<div class="msg bad" id="ierr" role="alert" hidden></div>
+<div class="foot"><button class="pri" id="isave">儲存</button><button id="iclose">取消</button><button class="del" id="idel">刪除這個編號</button></div></div></dialog>
+<script src="common.js"></script><script src="app.js"></script></body></html>
